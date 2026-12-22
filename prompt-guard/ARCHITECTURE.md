@@ -52,6 +52,8 @@ A rule in `rules.json`:
   to match. The rule is skipped without running the regex when none is, so it only affects speed.
 - `"aadhaar_checksum": true` post-validates 12-digit numbers with Verhoeff. One random number in ten
   passes, so an unspaced number introduced as an order, tracking or account id is also ignored.
+- `"iban_checksum": true` checks the country's length and the mod-97 remainder, and trims a match that
+  ran on into the next word.
 - Entropy matches are dropped when the token is made of words (`getUserTokenFromStore`), is a hash or
   UUID, or follows a marker of public data such as `;base64,`, `sha384-`, `integrity=` or `ETag:`.
 - Add a matching assertion in `tests/test_promptguard.py`. PRs that add a real-world secret format
